@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From Claim to Theorem &mdash; Center for Mathematical Modeling</title>
+  <!-- Tipografías institucionales habituales en CMM / U. de Chile (Roboto / Roboto Condensed) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--
+  ><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+-->
+<!--
+<link href="https://fonts.googleapis.com/css2?family=Roboto&family=Roboto+Condensed:wght@300&display=swap" rel="stylesheet">
+-->
+<link href="https://fonts.googleapis.com/css2?family=Roboto&family=Roboto+Condensed:wght@300..400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Paleta de colores */
+      --cmm-navy: #003366;      /* Azul marino institucional principal */
+      --cmm-blue: #005599;      /* Azul acento / hover */
+      --cmm-red: #c8102e;       /* Rojo institucional sutil (detalle de acento) */
+      --bg-page: #f8f9fa;       /* Fondo gris muy claro */
+      --bg-card: #ffffff;       /* Blanco puro */
+      --text-main: #222222;     /* Texto principal oscuro */
+      --text-muted: #5a626a;    /* Texto secundario */
+      --border-light: #e2e6ea;  /* Bordes sutiles */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 3rem 1.25rem;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--cmm-red);
+      border-radius: 4px;
+      padding: 2.5rem 2.5rem 3rem;
+      box-shadow: 0 2px 12px rgba(0, 51, 102, 0.04);
+    }
+
+    /* Encabezado: Logo, Título y Descripción */
+    header {
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--cmm-red);
+    }
+
+    .logo {
+      max-height: 58px;
+      width: auto;
+      display: block;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 400;
+      color: var(--cmm-red);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--cmm-navy);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+    }
+
+    .description {
+      font-size: 0.975rem;
+      color: var(--text-muted);
+      max-width: 62ch;
+    }
+
+    /* Lista de documentos */
+    .doc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .doc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text-main);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-left: 3px solid transparent;
+      border-radius: 3px;
+      padding: 0.95rem 1.2rem;
+      transition: all 0.18s ease;
+    }
+
+    .doc-link:hover,
+    .doc-link:focus-visible {
+      border-color: #cbd3da;
+      border-left-color: var(--cmm-red);
+      background-color: #f4f7fa;
+      color: var(--cmm-navy);
+      outline: none;
+    }
+
+    .doc-info {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .pdf-badge {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: var(--cmm-navy);
+      background-color: #e6eef5;
+      padding: 0.25rem 0.5rem;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .doc-link:hover .pdf-badge {
+      background-color: var(--cmm-navy);
+      color: #ffffff;
+    }
+
+    .doc-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .download-icon {
+      width: 18px;
+      height: 18px;
+      stroke: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.18s ease, stroke 0.18s ease;
+    }
+
+    .doc-link:hover .download-icon {
+      stroke: var(--cmm-blue);
+      transform: translateY(2px);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 4rem;
+    }
+    .footer-description {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      /* max-width: 78ch; */
+    }
+
+    /* Responsivo para móviles */
+    @media (max-width: 540px) {
+      body {
+        padding: 1.5rem 0.75rem;
+      }
+      .container {
+        padding: 1.75rem 1.25rem 2rem;
+      }
+      h1 {
+        font-size: 1.3rem;
+      }
+      h2 {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <!-- Reemplaza el src con la ruta local o URL oficial del logo CMM -->
+      <img src="logo_cmm_en.svg" alt="Centro de Modelamiento Matemático - Universidad de Chile" class="logo">
+      
+      <h1>From Claim to Theorem. An Open Verification Program for AI-Assisted Mathematics, Based in Latin America</h1>
+      <h2>Letters of Support</h2>
+      <p class="description">
+        You can download the letters of support for this project &ndash;led by the Center for Mathematical Modeling (CMM) at the University of Chile&ndash; directly here in PDF format.
+      </p>
+    </header>
+
+    <ul class="doc-list">
+      <li>
+        <a href="CIMPA.pdf" class="doc-link" download>
+          <span class="doc-info">
+            <span class="pdf-badge">PDF</span>
+            <span class="doc-title">01. CIMPA</span>
+          </span>
+          <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
+      </li>
+
+      <li>
+        <a href="CMAT.pdf" class="doc-link" download>
+          <span class="doc-info">
+            <span class="pdf-badge">PDF</span>
+            <span class="doc-title">02. CMAT</span>
+          </span>
+          <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
+      </li>
+
+      <li>
+        <a href="CNRS.pdf" class="doc-link" download>
+          <span class="doc-info">
+            <span class="pdf-badge">PDF</span>
+            <span class="doc-title">03. CNRS</span>
+          </span>
+          <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
+      </li>
+
+      <li>
+        <a href="IFUMI.pdf" class="doc-link" download>
+          <span class="doc-info">
+            <span class="pdf-badge">PDF</span>
+            <span class="doc-title">04. IFUMI</span>
+          </span>
+          <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
+      </li>
+
+      <li>
+        <a href="IIMAS.pdf" class="doc-link" download>
+          <span class="doc-info">
+            <span class="pdf-badge">PDF</span>
+            <span class="doc-title">05. IIMAS</span>
+          </span>
+          <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
+      </li>
+
+      <li>
+        <a href="IMCA.pdf" class="doc-link" download>
+          <span class="doc-info">
+            <span class="pdf-badge">PDF</span>
+            <span class="doc-title">06. IMCA</span>
+          </span>
+          <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
+      </li>
+
+      <li>
+        <a href="MoBiMat.pdf" class="doc-link" download>
+          <span class="doc-info">
+            <span class="pdf-badge">PDF</span>
+            <span class="doc-title">07. MoBiMat</span>
+          </span>
+          <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
+      </li>
+
+      <li>
+        <a href="MODEMAT.pdf" class="doc-link" download>
+          <span class="doc-info">
+            <span class="pdf-badge">PDF</span>
+            <span class="doc-title">08. MODEMAT</span>
+          </span>
+          <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
+      </li>
+
+      <li>
+        <a href="UMALCA.pdf" class="doc-link" download>
+          <span class="doc-info">
+            <span class="pdf-badge">PDF</span>
+            <span class="doc-title">09. UMALCA</span>
+          </span>
+          <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
+      </li>
+
+      
+    </ul>
+    <footer>
+      <p class="footer-description">@2026 Centro de Modelamiento Matemático (CMM) / Universidad de Chile. CMM receives funding from Ministerio de Ciencia, Tecnología, Conocimiento e Innovación de Chile through the Basal Project ANID FB210005.</p>
+    </footer>
+  </main>
+
+</body>
+</html>
